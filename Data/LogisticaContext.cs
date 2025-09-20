@@ -15,6 +15,8 @@ public partial class LogisticaContext : DbContext
     {
     }
 
+    public virtual DbSet<Categoria> Categoria { get; set; }
+
     public virtual DbSet<Products> Products { get; set; }
 
     public virtual DbSet<Table1> Table1 { get; set; }
@@ -25,6 +27,16 @@ public partial class LogisticaContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Categoria>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Categori__3214EC079366421A");
+
+            entity.Property(e => e.Categoria1)
+                .HasMaxLength(100)
+                .HasColumnName("categoria");
+            entity.Property(e => e.Estado).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<Products>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__Products__3214EC07C2ADDF8E");
