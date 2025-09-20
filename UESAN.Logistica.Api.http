@@ -1,0 +1,6 @@
+@UESAN.Logistica.Api_HostAddress = http://localhost:5299
+
+GET {{UESAN.Logistica.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
